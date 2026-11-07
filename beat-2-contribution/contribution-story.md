@@ -55,10 +55,9 @@ happened; these entries are the toolkit's own timeline.
 All four entries are graded. Keep every heading below, and fill each
 one in the week it belongs to.
 
-**Unit 5: [one line on the tool work]**
+**Unit 5: [Built and refined the issue-scout tool to find and evaluate beginner-friendly issues]**
 
-[2-4 sentences: what you built (the scout, your strategy), what broke
-or fell short, what changed because of it.]
+I updated the scout's search strategy, scope, and rubric to better match my interests in Python, backend development, and APIs. The first scan found some issues that looked suitable but had hidden blockers, and the search results were sometimes repetitive. I refined the rubric to better identify issues with clear requirements and manageable scope, and adjusted the search strategy to find more relevant results. The updated scout accepted ScamShield API issue #263, which was also approved by CodePath staff.
 
 **Unit 6: [one line on the tool work]**
 
