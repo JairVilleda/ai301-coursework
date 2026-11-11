@@ -1,4 +1,4 @@
-# Contribution: [Issue Title]
+# Contribution: [Add a Secret-Free Bruno API collection]
 
 Path: `beat-2-contribution/contribution-story.md`
 
@@ -8,10 +8,9 @@ format criteria grade exactly that. Your course repo link is the whole submissio
 files and no evidence uploads are part of Assignment 5.
 
 **Contribution Number:** [1]
-**Student:** [Student name]
-**GitHub Username:** [your GitHub username, exactly as it appears on your profile - no @, no
-profile URL. Your comments upstream are identified by this name.]
-**Issue:** [GitHub issue link]
+**Student:** [Jair Villeda Martinez]
+**GitHub Username:** [JairVilleda]
+**Issue:** https://github.com/ashrafee-dev/scamshield-api/issues/263 
 **Pull Request:** [GitHub PR link, once opened]
 
 One repository, built across units 5 to 8, telling the whole story of your real
@@ -59,11 +58,9 @@ one in the week it belongs to.
 
 I updated the scout's search strategy, scope, and rubric to better match my interests in Python, backend development, and APIs. The first scan found some issues that looked suitable but had hidden blockers, and the search results were sometimes repetitive. I refined the rubric to better identify issues with clear requirements and manageable scope, and adjusted the search strategy to find more relevant results. The updated scout accepted ScamShield API issue #263, which was also approved by CodePath staff.
 
-**Unit 6: [one line on the tool work]**
+**Unit 6: [Installed the voice guard and created repository-specific memory for the contribution]**
 
-[2-4 sentences: the voice-guard, the repo-memory file. What broke or
-fell short, and what changed because of it. "Nothing broke" counts when
-it is true - say how you know.]
+I installed and configured the voice guard in Claude Code to check issue comments before posting and tested that it correctly stopped an unsupported command format. I also created a CLAUDE.local.md file using the repository's AGENTS.md and CONTRIBUTING.md instructions, along with findings from a scoped review of the API and its documentation. One thing I initially missed was excluding the local memory file from Git, which appeared as an untracked file. I fixed this by adding it to .git/info/exclude and verified that Git now ignores it.
 
 **Unit 7: [one line on the tool work]**
 
@@ -79,24 +76,18 @@ drafted, what you did with the draft.]
 
 ## Why I Chose This Issue
 
-[1-2 paragraphs in your own words: how you searched, what your scan
-surfaced, what your scout's verdict said, why this issue fits your
-profile, and what you hope to learn. If your scout's verdict on it
-was reject and you chose it anyway, say so here and say why; choosing
-against your own tool silently is what loses points. Close with an
-honest read of the tool itself: where the scout fell short on a real
-wild search and what you changed or would change, or what convinced
-you it held up. **Record the link to your claim comment in this section too.**
-Not claimed yet? Write `claim pending` and today's date where the link goes,
-and add the link the moment your claim lands.]
+I initially searched for beginner-friendly Python issues using the AI301 Issue Selection site, but many of the issues I found were already claimed or had existing pull requests. I then used my issue-scout tool to search for issues related to Python, backend development, APIs, and databases. The first scan found several issues that looked suitable but had hidden blockers, such as unclear requirements, large changes, or missing dependencies. After reviewing the results, I improved the rubric's scope check and adjusted the search strategy to find more relevant issues. I eventually found ScamShield API issue #263, which asks for a secret-free Bruno API collection. My scout gave it an ACCEPT verdict, with all five required checks passing, and rated it straightforward. CodePath staff also approved this issue even though it was not listed on the Issue Selection site.
+
+I chose this issue because it matches my interest in backend development and APIs while giving me an opportunity to learn more about API testing and documentation using Bruno. It contains the labels "help wanted", "good first issue", and "difficulty:beginner", which gave me the confidence to choose this as my first real open-source contribution. Overall, the scout was helpful but the first scan showed that some issues could appear beginner-friendly while still having hidden blockers. Updating the scope check helped address this by separating unclear tasks from issues that have open design decisions. Evaluating ScamShield #263 separately also showed that the scout could assess an issue outside its original search results. I still need to gain experience with an actual contribution to see how well the tool supports the entire process.
+
+Claim comment: https://github.com/ashrafee-dev/scamshield-api/issues/263#issuecomment-6715205662
 
 **Toolkit**
 
-- Tool: issue-scout (your scout: your search strategy, your rubric),
-  and how you used it
-- What it produced: [the scan and its verdict on this issue, described]
-- Difficulties: [where it fell short, or "none met" if none did]
-- What changed: [what you patched or would update, or "nothing"]
+- Tool: issue-scout, using its search strategy and evaluation rubric to find and assess beginner-friendly issues.
+- What it produced: The updated scout accepted ScamShield API issue #263, passing all five required checks and identifying it as a straightforward contribution.
+- Difficulties: The first scan returned some issues with hidden blockers, including unclear requirements, large changes, or missing dependencies. Some search results were also repetitive.
+- What changed: I refined the rubric's scope check and adjusted the search strategy to find more relevant issues and better identify hidden blockers.
 
 ---
 
@@ -104,26 +95,28 @@ and add the link the moment your claim lands.]
 
 **Problem Description**
 
-[In your own words, what is broken or missing?]
+Issue #263 requests a secret-free Bruno API collection for the ScamShield API repository. Currently, the repository does not include the requested collection, making it less convenient for developers to explore and test the API using Bruno. The goal is to provide a ready-to-use collection without including sensitive credentials or secrets.
 
 **Expected Behavior**
 
-[What should happen?]
+The repository should include a Bruno collection under examples/bruno-collection/ that allows developers to send requests to the ScamShield API and test its available endpoints. The collection should include the necessary request configurations and examples without exposing API keys, passwords, tokens, or other sensitive information.
 
 **Current Behavior**
 
-[What actually happens?]
+The current repository does not contain the requested examples/bruno-collection/ directory or a Bruno API collection. My inspection of the repository also found no matching Bruno-related pull requests or commit messages. As a result, developers do not currently have the requested ready-to-use Bruno collection available in the repository.
 
 **Affected Components**
 
-[Which parts of the codebase are involved?]
+- examples/bruno-collection/: the directory where the Bruno collection should be added.
+- API endpoints defined in app/main.py: the collection should contain requests for the available API endpoints.
+- API documentation in README.md: provides information about the API and its available endpoints.
+- Authentication and configuration: requests must use safe configuration without exposing secrets or credentials.
 
 **Toolkit**
-
-- Tool:
-- What it produced:
-- Difficulties:
-- What changed:
+- Tool: Claude Code and the ScamShield API repository's source code, README, deployment documentation, and tests.
+- What it produced: A breakdown of the issue's requirements, expected behavior, current repository state, and the API components relevant to creating the Bruno collection.
+- Difficulties: The issue involves a missing feature rather than an existing bug. The preferred approach for handling a fake local service is still awaiting maintainer feedback.
+- What changed: I clarified the scope of the contribution and identified the API endpoints, documentation, collection directory, and configuration requirements involved. No source code or project files were changed.
 
 ---
 
@@ -131,31 +124,39 @@ and add the link the moment your claim lands.]
 
 **Environment Setup**
 
-[What a stranger would need to stand this up: your operating system,
-the relevant versions (language, runtime, package manager, the project
-itself), and how you set the project up. Then the challenges you faced
-and how you solved them, or that none came up.]
+- Repository: ashrafee-dev/scamshield-api
+- Operating system: macOS 27.0.1 (Build 26A434)
+- Git: 2.53.0
+- GitHub CLI: 2.103.0
+- Branch: main
+- Starting commit: c05a0ece38a3d8081da9ecd68c680685862aa7c8
+- Initial state: Clean working tree.
+
+I cloned the repository and inspected it from the root directory while on the main branch. No additional dependencies or environment setup were needed because this issue concerns adding a Bruno collection rather than fixing an existing runtime bug. I did not run the API or install Bruno during reproduction.
 
 **Steps to Reproduce**
 
-1. [Step 1]
-2. [Step 2]
-3. [Observed result]
+Starting from the root of the cloned repository on main at commit c05a0ec:
+
+1. Run git status --short and git rev-parse HEAD to verify that the working tree is clean and confirm the starting commit.
+2. Run git ls-tree --name-only HEAD examples/ to check whether the examples/ directory exists in the current commit. The command returned no output.
+3. Run gh pr list --repo ashrafee-dev/scamshield-api --state all --search "bruno" to search for existing Bruno-related pull requests. No matching pull requests were found.
+4. Run git fetch --all, followed by git log --all --oneline --grep="bruno" -i to search the available Git history for previous Bruno-related work. No matching commits were found.
+
+Observed result: The requested examples/bruno-collection/ directory was absent from the current main branch. No matching Bruno-related pull requests or commit messages were found.
 
 **Reproduction Evidence**
 
-- **Commit showing reproduction:** [link to commit in your fork]
-- **Screenshots/logs:** [if applicable]
-- **My findings:** [what you discovered during reproduction; an
-  honest, evidenced cannot-reproduce that led you to re-pick or ask
-  the maintainer belongs here and costs you nothing]
+- **Commit showing reproduction:** none. No changes were made, so there is no reproduction commit. The repository was inspected at commit c05a0ece38a3d8081da9ecd68c680685862aa7c8.
+- **Screenshots/logs:** No screenshots were taken. Relevant terminal results included an empty output for git ls-tree --name-only HEAD examples/, no matching Bruno pull requests, and no matching Bruno commit messages.
+- **My findings:** The requested examples/bruno-collection/ directory is absent from the checked version of the repository. I also found no matching Bruno-related pull requests or commit messages. This supports the issue's description as a missing-feature request rather than a runtime bug. I did not run the API or send endpoint requests. I reviewed the health and readiness implementation through the source code, documentation, and tests only.
 
 **Toolkit**
 
-- Tool:
-- What it produced:
-- Difficulties:
-- What changed:
+- Tool: macOS Terminal, Git, GitHub CLI, and Claude Code.
+- What it produced: Repository status, commit information, directory inspection results, and searches for Bruno-related pull requests and commits. Claude Code helped inspect the source code, documentation, and tests.
+- Difficulties: Since this is a missing-feature issue, there was no existing Bruno collection or runtime bug to reproduce. I also did not run the API or send requests to its endpoints.
+- What changed: I confirmed that the requested Bruno collection was absent from the checked repository version and documented the evidence. No source code or project files were changed.
 
 ---
 
@@ -174,7 +175,9 @@ deliberately NOT changing.]
 **Implementation Plan**
 
 1. [Modify file X to do Y]
+
 2. [Add or change Z]
+
 3. [Update tests]
 
 [Record deviations here as they happen: what changed mid-build and
@@ -198,10 +201,10 @@ observable named is not a strategy.]
 
 **Toolkit**
 
-- Tool:
-- What it produced:
-- Difficulties:
-- What changed:
+- Tool: Bruno, macOS Terminal, Git, and Claude Code.
+- What it produced: A planned set of checks for importing the collection, validating request configurations, checking environment variables, and verifying API responses.
+- Difficulties: Testing depends on completing the collection and deciding how to handle endpoints that rely on external services.
+- What changed: I organized the testing process into specific checks for collection imports, request configurations, secret handling, API responses, and existing repository functionality. No tests have been run yet.
 
 ---
 
@@ -229,23 +232,14 @@ built, decisions you made when you made them, wrong turns included.]
 
 ## Pull Request
 
-**PR Link:** [GitHub PR URL when opened]
-
-**PR Description:** [what the PR says; much of the content above
-adapts into it]
-
-**Maintainer Feedback:**
-
-- [Date]: [feedback received, or "none yet"; silence is a normal
-  state and costs you nothing]
-- [Date]: [how you addressed it]
-
-**Status:** [Awaiting review / Iterating / Merged / Closed. The
-status is a fact you record, never a grade: the PR is graded as
-opened.]
+**PR Link**: [GitHub PR URL when opened]
+**PR Description**: [what the PR says; much of the content above adapts into it]
+**Maintainer Feedback**:
+[Date]: [feedback received, or "none yet"; silence is a normal state and costs you nothing]
+[Date]: [how you addressed it]
+**Status**:  [Awaiting review / Iterating / Merged / Closed. The status is a fact you record, never a grade: the PR is graded as opened.]
 
 **Toolkit**
-
 - Tool:
 - What it produced:
 - Difficulties:
@@ -261,8 +255,7 @@ opened.]
 
 **Challenges Overcome**
 
-[What was hard and how you solved it; point at the real events, the
-Toolkit blocks above are full of them.]
+[What was hard and how you solved it; point at the real events, the Toolkit blocks above are full of them.]
 
 **What I'd Do Differently Next Time**
 
