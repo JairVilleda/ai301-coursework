@@ -164,31 +164,91 @@ Observed result: The requested examples/bruno-collection/ directory was absent f
 
 **Analysis**
 
-[Your analysis of the root cause: what is causing the issue, traced
-to the files and functions involved.]
+The repository does not currently include an importable Bruno collection, so contributors must configure API requests themselves. The issue asks for a reusable collection that keeps credentials out of the repository and makes local API testing easier.
+
+I reviewed the source code to confirm the four endpoints:
+
+- `GET /health`: No authentication or request body. Returns HTTP 200 with `{"status": "ok"}`.
+- `GET /ready`: No authentication or request body. Returns HTTP 200 with `{"status": "ready"}`, or 503 if Redis is unavailable.
+- `POST /text`: Requires bearer authentication and a JSON body containing `body`. Returns a response with `label`, `score`, `certainty`, and `reason`.
+- `POST /audio`: Requires bearer authentication and a multipart upload using the `file` field. Returns the same response structure.
+
+The `/ready` endpoint is implemented in `app/main.py` but is absent from the OpenAPI schema, so I will use the source code as the reference for its behavior.
+
+The maintainer approved a small offline Python mock server using only the standard library, with no production API changes, additional dependencies, or Docker setup.
 
 **Proposed Solution**
 
-[High-level description of your fix approach, and what you are
-deliberately NOT changing.]
+I will create `examples/bruno-collection/` containing an importable Bruno collection with requests for all four endpoints and an invalid-token example. The collection will use a local environment with a placeholder `SCAMSHIELD_API_KEY` and a base URL of `http://127.0.0.1:8000`. No real API credentials will be committed or required for offline testing. If live credentials are ever needed, they must remain in an untracked, gitignored file or secret variable.
+
+I will also add `mock_server.py`, using Python's standard library, to return fixed offline responses. Successful requests will receive HTTP 200, while requests to `/text` or `/audio` with a missing or invalid bearer token will receive HTTP 401. The mock will not call external services or store uploaded audio.
+
+The collection will use the existing `tests/test_audio.m4a` fixture. A README will explain how to start the mock server, import the collection, and run the requests.
 
 **Implementation Plan**
 
-1. [Modify file X to do Y]
+1. Recheck `app/main.py`, `app/api/analyze.py`, `app/models/response.py`, and the text and audio reference documentation to confirm the request formats and response fields.
 
-2. [Add or change Z]
+2. Create `examples/bruno-collection/` with:
+   - `bruno.json` and a `local` environment.
+   - Bruno request files for `/health`, `/ready`, `/text`, `/audio`, and invalid-token `/text`.
+   - A placeholder `SCAMSHIELD_API_KEY` and local mock-server base URL.
+   - The existing `tests/test_audio.m4a` fixture as the audio upload source.
 
-3. [Update tests]
+   Verify that Bruno resolves the audio fixture path correctly from the collection.
+
+3. Add `mock_server.py` using Python's `http.server` and `json` modules. It will listen on `127.0.0.1:8000`, return fixed responses matching the documented response structure, and provide HTTP 401 for missing or invalid bearer tokens on protected endpoints.
+
+4. Add `README.md` with the exact commands and instructions for starting the mock server and running the collection.
+
+5. Verify the collection using two terminals:
+
+   Start the mock server from the repository root:
+
+   `python3 examples/bruno-collection/mock_server.py`
+
+   Run the collection from its root in a second terminal:
+
+   `cd examples/bruno-collection`
+
+   `bru run -r --env local`
+
+   Expected results:
+   - `/health` and `/ready` return HTTP 200 without authentication.
+   - `/text` and `/audio` return HTTP 200 with the expected response fields and types.
+   - The invalid-token `/text` request returns HTTP 401.
+   - All Bruno assertions pass and the command exits successfully.
+   - The collection works using the placeholder token without a real `SCAMSHIELD_API_KEY` in the shell.
+   - The collection does not contact the real `/text` or `/audio` endpoints or use external model services.
+
+6. Check the changes and repository requirements:
+
+   - Run `git diff --check` and `git diff --cached --check`; both should be clean.
+   - Run `bash scripts/check.sh`; tests and lint should pass.
+   - Run `git status --short` and inspect all tracked and untracked files to confirm the changes stay within `examples/bruno-collection/`.
+   - Check the committed environment value with `grep -n "SCAMSHIELD_API_KEY" examples/bruno-collection/environments/local.bru` and confirm it is empty or a fake placeholder.
+   - Review credential-related matches using `grep -rniE "bearer|api[_-]?key|token|secret" examples/bruno-collection` and confirm no real credentials are present.
+   - Confirm no `.env`, generated results, or other local files are staged.
+
+   I will record the commands actually run and any checks that could not be completed in the PR description.
+
+## Risks and Assumptions
+
+- `/ready` is not included in the OpenAPI schema. The mock will reproduce its successful 200 response, not the Redis-unavailable 503 condition.
+- The real API has a limit of 10 requests per 60 seconds per token. The offline mock avoids consuming this quota, but contributors using a real server could encounter HTTP 429.
+- Fixed mock responses may drift from the real API. Assertions will therefore check status codes and response field names and types rather than specific model-generated labels.
+- The Bruno audio fixture path and CLI environment selection still need to be verified during implementation.
+- I will not run the collection against a real or production API instance.
 
 [Record deviations here as they happen: what changed mid-build and
 why. A recorded deviation is honest work; silent drift is not.]
 
 **Toolkit**
 
-- Tool:
-- What it produced:
-- Difficulties:
-- What changed:
+- Tool: Claude Code with the plan-check tool
+- What it produced:  Reviewed my plan.md and plan-comment.md and returned an ACCEPT verdict
+- Difficulties: The /ready endpoint was not listed in the OpenAPI schema, so I had to verify its implementation directly in app/main.py
+- What changed: I clarified the endpoint behavior and implementation details in my plan based on the review.
 
 ---
 
@@ -213,9 +273,9 @@ observable named is not a strategy.]
 [A running log, added to as you work. Date each entry. What you
 built, decisions you made when you made them, wrong turns included.]
 
-**[Date]**
+**[11/13/26]**
 
-[Entry]
+The maintainer confirmed my approach and that no Docker setup or production API changes are necessary.
 
 **[Date]**
 
