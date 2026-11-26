@@ -62,10 +62,9 @@ I updated the scout's search strategy, scope, and rubric to better match my inte
 
 I installed and configured the voice guard in Claude Code to check issue comments before posting and tested that it correctly stopped an unsupported command format. I also created a CLAUDE.local.md file using the repository's AGENTS.md and CONTRIBUTING.md instructions, along with findings from a scoped review of the API and its documentation. One thing I initially missed was excluding the local memory file from Git, which appeared as an untracked file. I fixed this by adding it to .git/info/exclude and verified that Git now ignores it.
 
-**Unit 7: [one line on the tool work]**
+**Unit 7: [Configured the ship-gate and verified contribution readiness]**
 
-[2-4 sentences: the ship-gate and your gate manifest. What it produced
-on your real branch, what fought you, what changed because of it.]
+I installed and configured the ship-gate hook and created a ship manifest to document the contribution's requirements and verification steps. I ran the gate on my branch, and it correctly blocked an attempted pull request command that lacked the required title and body-file arguments. This helped verify that the gate was enforcing the expected PR workflow before I moved on to opening the pull request.
 
 **Unit 8: [one line on the tool work]**
 
@@ -115,7 +114,7 @@ The current repository does not contain the requested examples/bruno-collection/
 **Toolkit**
 - Tool: Claude Code and the ScamShield API repository's source code, README, deployment documentation, and tests.
 - What it produced: A breakdown of the issue's requirements, expected behavior, current repository state, and the API components relevant to creating the Bruno collection.
-- Difficulties: The issue involves a missing feature rather than an existing bug. The preferred approach for handling a fake local service is still awaiting maintainer feedback.
+- Difficulties: The issue involves a missing feature rather than an existing bug. The maintainer approved an offline mock server as the preferred approach, allowing the contribution to remain limited to the example collection without production API changes.
 - What changed: I clarified the scope of the contribution and identified the API endpoints, documentation, collection directory, and configuration requirements involved. No source code or project files were changed.
 
 ---
@@ -240,8 +239,7 @@ The collection will use the existing `tests/test_audio.m4a` fixture. A README wi
 - The Bruno audio fixture path and CLI environment selection still need to be verified during implementation.
 - I will not run the collection against a real or production API instance.
 
-[Record deviations here as they happen: what changed mid-build and
-why. A recorded deviation is honest work; silent drift is not.]
+No major deviations from the approved implementation plan occurred. I followed the planned approach of creating a Bruno collection with a local mock server and keeping the contribution limited to the example directory without production API or Docker changes. I added focused unit tests for the mock server to verify authentication behavior and handling of unauthorized requests with large bodies.
 
 **Toolkit**
 
@@ -254,17 +252,39 @@ why. A recorded deviation is honest work; silent drift is not.]
 
 ## Testing Strategy
 
-[What observable checks prove the fix: your reproduction steps re-run
-against the built change (before and after), and the repo's own test
-suite or checks with the outcome shown. "Tests pass" with nothing
-observable named is not a strategy.]
+I verified the contribution by checking that the Bruno collection was missing from the original `main` branch and then running the completed collection and project checks on my feature branch.
+
+Before the fix: The original reproduction showed that `examples/` was absent from the repository. Searches for existing Bruno-related pull requests and commits also returned no matches.
+
+After the fix: I ran the five Bruno requests against the local mock server. All five requests passed, including the public health and readiness endpoints, authenticated text and audio requests, and the invalid-token request. Bruno reported 3 tests and 16 assertions passing.
+
+**Automated tests:** I ran the mock server's Python unit tests:
+
+```bash
+python3 -m unittest discover -s examples/bruno-collection -p "test_*.py"
+```
+
+Result: 3 tests passed.
+
+**Full project checks:** I ran:
+
+```bash
+bash scripts/check.sh
+```
+
+Results:
+- Pytest: 55 passed, 0 failed.
+- Pylint: 10.00/10.
+- One Starlette deprecation warning appeared during testing.
+
+The Bruno requests were tested against the local mock server, not the production API. This verifies the collection's request configuration and the mock server's behavior without requiring production credentials or external services.
 
 **Toolkit**
 
-- Tool: Bruno, macOS Terminal, Git, and Claude Code.
-- What it produced: A planned set of checks for importing the collection, validating request configurations, checking environment variables, and verifying API responses.
-- Difficulties: Testing depends on completing the collection and deciding how to handle endpoints that rely on external services.
-- What changed: I organized the testing process into specific checks for collection imports, request configurations, secret handling, API responses, and existing repository functionality. No tests have been run yet.
+- Tool: Bruno CLI, Python unittest, macOS Terminal, Git, and Claude Code.
+- What it produced: Test results for five Bruno requests, three mock server unit tests, and the full project checks.
+- Difficulties: Testing endpoints without production credentials or relying on external services.
+- What changed: I used a local mock server with a placeholder token and fixed responses to test the collection offline.
 
 ---
 
@@ -277,16 +297,28 @@ built, decisions you made when you made them, wrong turns included.]
 
 The maintainer confirmed my approach and that no Docker setup or production API changes are necessary.
 
-**[Date]**
+**[11/16/26] – Bruno Collection Setup**
 
-[Entry]
+I created the Bruno collection structure under `examples/bruno-collection/`. I added requests for the health, readiness, text analysis, audio analysis, and invalid-token endpoints. I also configured a local environment with a placeholder API token so the collection would not require real credentials.
+
+**[11/17/26] – Local Mock Server**
+
+I implemented a lightweight Python mock server using the standard library. The server provides local responses for the Bruno requests without connecting to the production API. I added authentication behavior for the protected endpoints, including successful responses for the placeholder token and 401 responses for missing or invalid tokens. The health and readiness endpoints remain publicly accessible.
+
+**[11/17/26] – Automated Testing and Security Checks**
+
+I added unit tests for the mock server to verify successful authentication, rejected requests with missing or invalid tokens, and unauthorized requests with large bodies. One important detail was ensuring that unauthorized requests are rejected before the server attempts to consume the request body. This helps demonstrate that the mock server handles authentication safely.
+
+**[11/17/26] – Collection and Project Verification**
+
+I ran the Bruno collection against the local mock server and verified that all five requests passed, along with all three tests and 16 assertions. I also ran the focused mock server tests and the project's full check script. All 55 project tests passed, and Pylint reported a score of 10.00/10. I confirmed that the implementation required no production API or Docker changes.
 
 **Toolkit**
 
-- Tool:
-- What it produced:
-- Difficulties:
-- What changed:
+- Tool: Claude Code, Python unittest, Bruno CLI, and the project's check script.
+- What it produced: A Bruno API collection, local Python mock server, and automated tests.
+- Difficulties: Making the collection testable without production credentials or Docker.
+- What changed: Used a local mock server with a placeholder token and fixed responses to keep testing offline.
 
 ---
 
